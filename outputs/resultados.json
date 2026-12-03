@@ -1,0 +1,120 @@
+{
+  "log": [
+    "Registros brutos: 891 | colunas: 12",
+    "Valores ausentes brutos: {'Age': 177, 'Cabin': 687, 'Embarked': 2}",
+    "Duplicatas removidas: 0",
+    "Tarifas = 0 convertidas em ausentes: 15",
+    "Age imputada (mediana por Title+Pclass): 177",
+    "Embarked imputado com a moda: 2",
+    "Fare imputada (mediana por Pclass): 15",
+    "Cabin (77% ausente) substituída pelo indicador HasCabin e descartada",
+    "Outliers de Fare (> 66.30 pelo IQR): 116 -> log1p",
+    "Registros finais: 891 | colunas: 22"
+  ],
+  "resultados": {
+    "Naive Bayes (manual)": {
+      "acuracia": 0.7354260089686099,
+      "precisao": 0.6421052631578947,
+      "recall": 0.7093023255813954,
+      "f1": 0.6740331491712708,
+      "auc": 0.8119164827703277,
+      "matriz_confusao": [
+        [
+          103,
+          34
+        ],
+        [
+          25,
+          61
+        ]
+      ]
+    },
+    "Árvore de Decisão": {
+      "acuracia": 0.7713004484304933,
+      "precisao": 0.8301886792452831,
+      "recall": 0.5116279069767442,
+      "f1": 0.6330935251798561,
+      "auc": 0.828891529451706,
+      "matriz_confusao": [
+        [
+          128,
+          9
+        ],
+        [
+          42,
+          44
+        ]
+      ]
+    },
+    "Regressão Logística": {
+      "acuracia": 0.7937219730941704,
+      "precisao": 0.7272727272727273,
+      "recall": 0.7441860465116279,
+      "f1": 0.735632183908046,
+      "auc": 0.8462485146834153,
+      "matriz_confusao": [
+        [
+          113,
+          24
+        ],
+        [
+          22,
+          64
+        ]
+      ]
+    }
+  },
+  "extras": {
+    "importancia_arvore": {
+      "Pclass": 0.1976,
+      "Sex_bin": 0.6287,
+      "Age": 0.0999,
+      "Fare_log": 0.0318,
+      "FamilySize": 0.0421,
+      "IsAlone": 0.0,
+      "Embarked_C": 0.0,
+      "Embarked_Q": 0.0,
+      "Embarked_S": 0.0
+    },
+    "coef_logreg": {
+      "Pclass": -0.9832,
+      "Sex_bin": 1.2453,
+      "Age": -0.59,
+      "Fare_log": 0.0688,
+      "FamilySize": -0.4293,
+      "IsAlone": -0.2302,
+      "Embarked_C": 0.0471,
+      "Embarked_Q": 0.0825,
+      "Embarked_S": -0.0919
+    },
+    "n_treino": 668,
+    "n_teste": 223,
+    "concordancia": {
+      "todos_concordam": 0.6457399103139013,
+      "acerto_quando_concordam": 0.8819444444444444,
+      "acerto_quando_discordam": 0.6708860759493671,
+      "acuracia_voto_maioria": 0.8071748878923767
+    }
+  },
+  "priori": {
+    "0": 0.6167664670658682,
+    "1": 0.38323353293413176
+  },
+  "validacao_cruzada": {
+    "Naive Bayes (manual)": {
+      "Acurácia": 0.7711,
+      "F1": 0.6982,
+      "AUC": 0.8337
+    },
+    "Regressão Logística": {
+      "Acurácia": 0.8036,
+      "F1": 0.7324,
+      "AUC": 0.8582
+    },
+    "Árvore de Decisão": {
+      "Acurácia": 0.8058,
+      "F1": 0.7312,
+      "AUC": 0.8611
+    }
+  }
+}
